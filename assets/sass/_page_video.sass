@@ -54,13 +54,18 @@ body.pages__section main
                     display: none
 
         .related-videos
-            display: inline
+            display: flex
+            flex-direction: column
             grid-column-start: 9
             grid-column-end: 13
-            padding-bottom: 1rem !important
+            padding-bottom: 0 !important
             box-sizing: border-box
             height: 500px
             border-bottom: none !important
+
+            @include media-breakpoint-up(desktop)
+                height: 0
+                min-height: 100%
 
             .top .block-title
                 font-size: 20px
@@ -86,7 +91,8 @@ body.pages__section main
 
             .pages
                 display: block
-                height: 100%
+                flex: 1
+                min-height: 0
                 overflow-y: scroll
 
                 .media
