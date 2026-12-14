@@ -257,10 +257,37 @@ const badgeDescriptions = {
   reussite: "Ce témoignage présente un parcours construit localement : principalement dans la ville ou la région d'origine.",
 };
 
+// Retire le bloc "catégories" qui liste les badges : il n'est pas utile visuellement
+const removeBadgeCategoriesBlock = () => {
+  document.querySelectorAll(".block-categories").forEach((block) => {
+    if (block.querySelector('a[href*="/badges/"]')) block.remove();
+  });
+};
+
+// Rend l'image du badge cliquable vers la page de sa catégorie
+const linkBadgeToCategory = (container) => {
+  const categoryLink = document.querySelector(
+    ".taxonomy-badges .taxonomy-children a",
+  );
+  if (!categoryLink) return;
+
+  const link = document.createElement("a");
+  link.href = categoryLink.href;
+  link.setAttribute(
+    "aria-label",
+    `Voir toutes les vidéos avec le badge « ${categoryLink.textContent.trim()} »`,
+  );
+  container.parentNode.insertBefore(link, container);
+  link.appendChild(container);
+};
+
 export function createBadgeInformation() {
+  removeBadgeCategoriesBlock();
+
   const badge = document.querySelector(
     ".block-class-les-chiffres-cles-de-la-video .with-image",
   );
+  if (!badge) return;
   const badgeHTML = badge.querySelector(".key-figure-text");
   const spanToRemove = badge.querySelector(".key-figure-text span");
   badgeHTML.removeChild(spanToRemove);
@@ -272,6 +299,7 @@ export function createBadgeInformation() {
 
   const container = badge.querySelector(".is-svg") ?? badge.querySelector(".is-png");
   container.appendChild(informationElement);
+  linkBadgeToCategory(container);
 
   const trigger = container.querySelector("img")
 
@@ -291,4 +319,6 @@ export function createBadgeInformation() {
   informationElement.style.bottom = "10px";
   informationElement.style.maxWidth = "320px";
   informationElement.style.opacity = 0;
+  // Évite que l'infobulle invisible (dans le lien) capte les clics
+  informationElement.style.pointerEvents = "none";
 }
